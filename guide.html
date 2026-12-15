@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rewind | Build notes</title>
+<style>body{max-width:680px;margin:5vh auto;padding:20px;font:18px/1.6 system-ui;color:#20332d;background:#f6f6f1}a{color:#a73c19}h1,h2{line-height:1.1;letter-spacing:-.04em}h2{margin-top:36px}</style>
+<a href="index.html">◀◀ Rewind</a> &nbsp; <a href="rewind-source.zip">Download source</a>
+<h1>The ten seconds before a bug</h1>
+<p>When someone sends me a screenshot of a broken page, my first question is usually “What did you click just before this?” That's why I picked video over a voice or avatar agent. The sequence of clicks is the part that's hard to explain.</p>
+<h2>Try it in a minute</h2>
+<ol><li>On desktop Chrome, open the <a href="cart.html" target="_blank" rel="noopener">practice cart</a> in a separate tab. In Rewind, start capture and select only that tab.</li><li>Increase the quantity to two and check out. Notice the amount on the receipt. Stop sharing within 20 seconds.</li><li>Scrub to the first incorrect frame, mark it and describe what you saw. Download the report and open it locally in a browser. The report jumps straight to the failure.</li></ol>
+<p>On mobile or without screen sharing, use “Try a sample bug”. It plays a simulated checkout through the same review and export flow.</p>
+<h2>What went wrong</h2>
+<p>During review I spotted a draft-loss bug. Cancelling the capture prompt would have cleared notes written before recording. The error handler now saves and restores those fields. Background tabs can also slow down timers, so playback uses the timestamps of actual frames. Very brief glitches can still slip through.</p>
+<h2>What’s been tested</h2>
+<p>The simulated checkout, failure marker and HTML download were checked in Chrome. Independent user feedback and a real screen-share trial are still pending.</p>
+<h2>One more week</h2>
+<p>I'd add a way to black out sensitive areas across the replay before sharing. For now, use test data only. The entire retained clip goes into the file.</p>
+<h2>Under the hood</h2>
+<p>Plain JavaScript, getDisplayMedia, Canvas and a maximum of 100 timestamped JPEG frames. Each frame is independently readable, which makes trimming simple but creates larger files. Everything runs on the tester's device. There's no account, recording server or runtime AI. ChatGPT and Codex helped design, implement and test this prototype.</p>
